@@ -9,7 +9,7 @@
 -include .hzn.json.tmp.mk
 
 OPERATOR_DASH_NAME=kubearmor-operator
-OPEARTOR_NAMESPACE=openhorizon-agent
+OPERATOR_NAMESPACE=openhorizon-agent
 
 all: helm-chart operator-tar publish-service publish-policy
 
@@ -18,11 +18,11 @@ helm-chart:
 	mkdir -p tmp/config/samples
 	helm repo add kubearmor https://kubearmor.github.io/charts
 	helm repo update kubearmor
-	helm template kubearmor/${OPERATOR_DASH_NAME} -n ${OPEARTOR_NAMESPACE} > ./tmp/${OPERATOR_DASH_NAME}.yaml
+	helm template kubearmor/${OPERATOR_DASH_NAME} -n ${OPERATOR_NAMESPACE} > ./tmp/${OPERATOR_DASH_NAME}.yaml
 	wget https://raw.githubusercontent.com/kubearmor/KubeArmor/main/deployments/helm/KubeArmorOperator/crds/operator.kubearmor.com_kubearmorconfigs.yaml
 	mv operator.kubearmor.com_kubearmorconfigs.yaml ./tmp/config/crd/bases/.
 	wget https://raw.githubusercontent.com/kubearmor/KubeArmor/main/pkg/KubeArmorOperator/config/samples/sample-config.yml
-	sed -i -e 's/.*namespace: kubearmor/  namespace: ${OPEARTOR_NAMESPACE}/' sample-config.yml
+	sed -i -e 's/.*namespace: kubearmor/  namespace: ${OPERATOR_NAMESPACE}/' sample-config.yml
 	mv sample-config.yml ./tmp/config/samples/sample-config.yaml
 
 operator-tar:
